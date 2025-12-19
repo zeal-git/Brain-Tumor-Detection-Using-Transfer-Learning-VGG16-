@@ -49,7 +49,7 @@ for category in os.listdir(dataset_dir):
         shutil.copy(os.path.join(category_path, img),
                     os.path.join(output_dir, "test", category, img))
 
-print("✅ Train/Test split done!")
+print("Train/Test split done!")
 
 for split in ["train", "test"]:  # split data into train and test
     for category in os.listdir(os.path.join(output_dir, split)):
@@ -171,7 +171,7 @@ plt.tight_layout()
 plt.show()
 
 loss, acc = model.evaluate(test_generator)
-print(f"✅ Test Accuracy: {acc*100:.2f}%")
+print(f"Test Accuracy: {acc*100:.2f}%")
 
 predict_prob = model.predict(test_generator)
 predict_classes = np.argmax(predict_prob, axis=1)
